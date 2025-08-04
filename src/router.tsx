@@ -1,33 +1,50 @@
-import { createRouter as createTanstackRouter } from '@tanstack/react-router'
-import { routerWithQueryClient } from '@tanstack/react-router-with-query'
-import * as TanstackQuery from './integrations/tanstack-query/root-provider'
+import { ConvexQueryClient } from "@convex-dev/react-query"
+import { QueryClient } from "@tanstack/react-query"
+import { createRouter as createTanStackRouter } from "@tanstack/react-router"
+import { routerWithQueryClient } from "@tanstack/react-router-with-query"
+import { ConvexProvider, ConvexReactClient } from "convex/react"
+import { routeTree } from "./routeTree.gen"
 
-// Import the generated route tree
-import { routeTree } from './routeTree.gen'
+export function createRouter() {
+  // biome-ignore lint/suspicious/noExplicitAny: fine
+  const CONVEX_URL = (import.meta as any).env.VITE_CONVEX_URL!
+  if (!CONVEX_URL) {
+    throw new Error("missing VITE_CONVEX_URL envar")
+  }
+  const convex = new ConvexReactClient(CONVEX_URL, {
+    unsavedChangesWarning: false
+  })
+  const convexQueryClient = new ConvexQueryClient(convex)
 
-// Create a new router instance
-export const createRouter = () => {
-  const rqContext = TanstackQuery.getContext()
+  const queryClient: QueryClient = new QueryClient({
+    defaultOptions: {
+      queries: {
+        queryKeyHashFn: convexQueryClient.hashFn(),
+        queryFn: convexQueryClient.queryFn()
+      }
+    }
+  })
+  convexQueryClient.connect(queryClient)
 
-  return routerWithQueryClient(
-    createTanstackRouter({
+  const router = routerWithQueryClient(
+    createTanStackRouter({
       routeTree,
-      context: { ...rqContext },
-      defaultPreload: 'intent',
-      Wrap: (props: { children: React.ReactNode }) => {
-        return (
-          <TanstackQuery.Provider {...rqContext}>
-            {props.children}
-          </TanstackQuery.Provider>
-        )
-      },
+      defaultPreload: "intent",
+      scrollRestoration: true,
+      context: { queryClient, convexClient: convex, convexQueryClient },
+      Wrap: ({ children }) => (
+        <ConvexProvider client={convexQueryClient.convexClient}>
+          {children}
+        </ConvexProvider>
+      )
     }),
-    rqContext.queryClient,
+    queryClient
   )
+
+  return router
 }
 
-// Register the router instance for type safety
-declare module '@tanstack/react-router' {
+declare module "@tanstack/react-router" {
   interface Register {
     router: ReturnType<typeof createRouter>
   }

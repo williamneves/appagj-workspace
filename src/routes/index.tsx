@@ -1,39 +1,39 @@
-import { createFileRoute } from '@tanstack/react-router'
-import logo from '../logo.svg'
+import { createFileRoute } from "@tanstack/react-router"
+import { createUser, signIn, signOut } from "./-funcs"
 
-export const Route = createFileRoute('/')({
-  component: App,
+export const Route = createFileRoute("/")({
+  component: App
 })
 
 function App() {
+  const handleCreateUser = async () => {
+    const data = await createUser()
+    console.log(data)
+  }
+
   return (
-    <div className="text-center">
-      <header className="min-h-screen flex flex-col items-center justify-center bg-[#282c34] text-white text-[calc(10px+2vmin)]">
-        <img
-          src={logo}
-          className="h-[40vmin] pointer-events-none animate-[spin_20s_linear_infinite]"
-          alt="logo"
-        />
-        <p>
-          Edit <code>src/routes/index.tsx</code> and save to reload.
-        </p>
-        <a
-          className="text-[#61dafb] hover:underline"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
+    <div className="flex h-screen flex-col items-center justify-center text-center">
+      <h1>Hello World</h1>
+      <div className="flex flex-col gap-2">
+        <button
+          onClick={handleCreateUser}
+          className="rounded-md bg-blue-500 p-2 text-white"
         >
-          Learn React
-        </a>
-        <a
-          className="text-[#61dafb] hover:underline"
-          href="https://tanstack.com"
-          target="_blank"
-          rel="noopener noreferrer"
+          Create User
+        </button>
+        <button
+          onClick={() => signIn()}
+          className="rounded-md bg-blue-500 p-2 text-white"
         >
-          Learn TanStack
-        </a>
-      </header>
+          Sign In
+        </button>
+        <button
+          onClick={() => signOut()}
+          className="rounded-md bg-blue-500 p-2 text-white"
+        >
+          Sign Out
+        </button>
+      </div>
     </div>
   )
 }
