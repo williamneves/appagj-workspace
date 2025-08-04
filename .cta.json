@@ -1,0 +1,21 @@
+{
+  "projectName": "appagj-workspace",
+  "mode": "file-router",
+  "typescript": true,
+  "tailwind": true,
+  "packageManager": "pnpm",
+  "git": true,
+  "version": 1,
+  "framework": "react-cra",
+  "chosenAddOns": [
+    "biome",
+    "convex",
+    "form",
+    "mcp",
+    "start",
+    "store",
+    "t3env",
+    "table",
+    "tanstack-query"
+  ]
+}
