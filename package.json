@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "vite dev --port 3000",
     "dev:convex": "convex dev",
-    "start": "bun .output/server/index.mjs",
+    "start": "node .output/server/index.mjs",
     "build": "vite build",
     "serve": "vite preview",
     "test": "vitest run",

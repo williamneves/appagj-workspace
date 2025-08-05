@@ -6,12 +6,20 @@ import { authClient } from "@/lib/auth-client"
 
 export const Route = createFileRoute("/app")({
   beforeLoad: async (ctx) => {
-    const user = await ctx.context.queryClient.ensureQueryData(convexQuery(api.auth.getCurrentUser, {}))
+   try {
+     const user = await ctx.context.queryClient.ensureQueryData(
+      convexQuery(api.auth.getCurrentUser, {})
+    )
     if (!user) {
       return redirect({ to: "/" })
     }
     return { user }
+   } catch (error) {
+    console.error(error)
+    return redirect({ to: "/" })
+   }
   },
+  errorComponent: (error) => <div>Error: {error.error.message}</div>,
   component: RouteComponent
 })
 

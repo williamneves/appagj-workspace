@@ -1,10 +1,8 @@
 import { convexAdapter } from "@convex-dev/better-auth"
 import { convex } from "@convex-dev/better-auth/plugins"
 import { betterAuth } from "better-auth"
-import { admin, phoneNumber, username } from "better-auth/plugins"
-import type { GenericCtx } from "../_generated/server"
-import { betterAuthComponent } from "../auth"
-
+import type { GenericCtx } from "../../convex/_generated/server"
+import { betterAuthComponent } from "../../convex/auth"
 
 // You'll want to replace this with an environment variable
 const siteUrl = "http://localhost:3000"
@@ -23,9 +21,6 @@ export const createAuth = (ctx: GenericCtx) =>
     },
     plugins: [
       // The Convex plugin is required
-      convex(),
-      username(),
-      phoneNumber(),
-      admin(),
+      convex()
     ]
   })
